@@ -318,6 +318,9 @@
   .work-card.brand-card{width:100%;margin:0;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-appearance:none;appearance:none}
   .work-card.brand-card .case{text-decoration:none}
   .work-card.brand-card:hover .case{text-decoration:underline;text-underline-offset:3px}
+  .brand-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,24px)}
+  @media (max-width:900px){.brand-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.brand-row{grid-template-columns:1fr;gap:26px}}
   .board-modal{position:fixed;inset:0;z-index:300;display:none;overflow:auto;overscroll-behavior:contain;padding:clamp(10px,3vw,40px);background:rgba(9,9,11,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .board-modal:not([hidden]){display:block}
   .board-modal .board-shell{max-width:1040px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden}
@@ -636,6 +639,7 @@
         <div class="work-group" data-cat="branding" data-reveal>
           <p class="eyebrow">الهوية البصرية</p>
         </div>
+        <div class="brand-row" data-cat="branding">
         <button class="work-card brand-card" type="button" data-cat="branding" data-board="media/brand-oloufana.jpg" data-board-title="Oloufana Productions" data-board-alt="لوحة تصميم شعار وهوية Oloufana Productions" data-reveal>
           <span class="shot"><img src="media/brand-oloufana-cover.jpg" alt="غلاف شعار Oloufana Productions" loading="lazy" decoding="async"></span>
           <h3>Oloufana Productions</h3>
@@ -659,7 +663,7 @@
           <h3>Raha</h3>
           <p>تصميم شعار وهوية بصرية.</p>
           <span class="case">اعرض لوحة المشروع <span aria-hidden="true">→</span></span>
-        </button>
+        </button></div>
 
         <div class="work-group" data-cat="digital" data-reveal>
           <p class="eyebrow">منتجات رقمية</p>
@@ -978,7 +982,7 @@
     });
 
     // portfolio filters
-    var chips=[].slice.call(document.querySelectorAll('.chip')), cards=[].slice.call(document.querySelectorAll('.work-card, .work-group'));
+    var chips=[].slice.call(document.querySelectorAll('.chip')), cards=[].slice.call(document.querySelectorAll('.work-card, .work-group, .brand-row'));
     chips.forEach(function(c){
       c.addEventListener('click', function(){
         var f=c.getAttribute('data-filter');
