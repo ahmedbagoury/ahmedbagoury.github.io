@@ -1,0 +1,18 @@
+name: normalise
+on: push
+permissions:
+  contents: write
+jobs:
+  n:
+    if: contains(github.event.head_commit.message, 'Apply uploaded')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          shopt -s nullglob
+          for f in [0-9]*-index.html; do mv "$f" index.html; done
+          for f in [0-9]*-ar.html; do mv "$f" ar.html; done
+          git config user.name bot; git config user.email bot@local
+          git add -A
+          git diff --cached --quiet || git commit -m "normalise uploaded pages"
+          git push
