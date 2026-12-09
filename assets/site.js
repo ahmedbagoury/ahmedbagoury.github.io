@@ -252,19 +252,28 @@
       }
 
       var data = new FormData(form);
+      /* One flat JSON payload: the hidden fields already carry utm_*, page_url,
+         page_path, referrer and lang, so a Google Apps Script or any endpoint
+         receives the lead, its source and the landing page in one row. */
+      var payload = {};
+      data.forEach(function (v, k) { if (k !== '_gotcha') payload[k] = v; });
+      payload.submitted_at = new Date().toISOString();
+      payload.user_agent = navigator.userAgent;
       if (submitBtn) { submitBtn.disabled = true; }
       var original = submitBtn ? submitBtn.textContent : '';
       if (submitBtn) submitBtn.textContent = CFG.msgSending || 'Sending…';
 
       fetch(endpoint, {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' }
+        /* text/plain keeps this a simple request: no CORS preflight, which
+           Apps Script web apps cannot answer. */
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8', Accept: 'application/json' }
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
         show('is-ok', CFG.msgOk || 'Thank you. Your inquiry is in — I reply within one business day.');
-        track('project_inquiry_submitted', { page: location.pathname, service: (data.get('service') || '') });
+        track('project_inquiry_submitted', { page: location.pathname, service: (payload.service || '') });
         var okBox = document.getElementById('formSuccess');
         if (okBox) { okBox.hidden = false; }
       }).catch(function () {
