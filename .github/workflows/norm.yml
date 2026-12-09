@@ -1,0 +1,37 @@
+name: normalise uploads
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move numbered uploads onto their real filenames
+        run: |
+          set -e
+          changed=0
+          for target in index.html ar.html sitemap.xml; do
+            src=$(ls -1 [0-9]*-"$target" 2>/dev/null | sort -t- -k1,1n | tail -1 || true)
+            if [ -n "$src" ]; then echo "mv $src -> $target"; mv -f "$src" "$target"; changed=1; fi
+          done
+          for f in [0-9]*-index.html [0-9]*-ar.html [0-9]*-sitemap.xml; do
+            if [ -e "$f" ]; then rm -f "$f"; changed=1; fi
+          done
+          for f in media/[0-9]*-brand-*.jpg; do
+            if [ -e "$f" ]; then
+              new=$(echo "$f" | sed -E 's#media/[0-9]+-#media/#')
+              echo "mv $f -> $new"
+              mv -f "$f" "$new"
+              changed=1
+            fi
+          done
+          if [ "$changed" = "1" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Apply uploaded files to their real filenames"
+            git push
+          fi
