@@ -1,0 +1,26 @@
+name: swap-pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the uploaded pages into place
+        run: |
+          set -euo pipefail
+          for f in index.html ar.html; do
+            src=$(ls -1 -- *-"$f" 2>/dev/null | head -1 || true)
+            if [ -n "${src:-}" ]; then git mv -f "$src" "$f"; fi
+          done
+          ls -l *.html
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "ahmedbagoury"
+          git config user.email "bagouri.ahmed@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Match the card durations to the player counters"
+          git push
