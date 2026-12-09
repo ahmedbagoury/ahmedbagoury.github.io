@@ -1,0 +1,36 @@
+name: fix-upload
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore uploaded file names and paths
+        run: |
+          set -e
+          shopt -s nullglob
+          moved=0
+          for f in [0-9]*-*; do
+            [ -f "$f" ] || continue
+            name="${f#*-}"
+            case "$name" in
+              config.js|site.js|site.css|favicon.svg) dest="assets/$name" ;;
+              *.woff2) dest="assets/fonts/$name" ;;
+              logo-*|wordmark-*|portrait-*|work-*|site-*|poster-*) dest="media/$name" ;;
+              *) dest="$name" ;;
+            esac
+            mkdir -p "$(dirname "$dest")"
+            mv -f "$f" "$dest"
+            moved=1
+          done
+          if [ "$moved" = 0 ]; then echo "No numbered duplicates found"; exit 0; fi
+          git config user.name "Ahmed Bagoury"
+          git config user.email "bagouri.ahmed@gmail.com"
+          git add -A
+          git commit -m "Restore uploaded file names and paths"
+          git push
