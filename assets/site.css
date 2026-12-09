@@ -212,7 +212,7 @@ html[lang="ar"] .btn{font-family:'Cairo',sans-serif;font-weight:600;font-size:.9
 .nav.is-stuck{border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);height:74px}
 .brand{display:flex;align-items:center;flex:none;margin-inline-end:auto}
-.brand img{height:26px;width:auto}
+.brand img{height:32px;width:auto}
 .brand .wm-ink{display:none}
 :root[data-theme="light"] .brand .wm-white{display:none}
 :root[data-theme="light"] .brand .wm-ink{display:block}
@@ -586,7 +586,7 @@ html[lang="ar"] .field label{letter-spacing:0;font-size:.8rem;font-weight:600;te
 /* ---------- Footer ---------- */
 .foot{border-top:1px solid var(--line);background:var(--bg-2);padding-block:clamp(38px,4.6vw,60px) 1.6rem}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.8fr));gap:clamp(20px,3vw,40px)}
-.foot-brand img{height:38px;width:auto;margin-bottom:1rem}
+.foot-brand img{height:46px;width:auto;margin-bottom:1rem}
 .foot-brand .wm-ink{display:none}
 :root[data-theme="light"] .foot-brand .wm-white{display:none}
 :root[data-theme="light"] .foot-brand .wm-ink{display:block}
