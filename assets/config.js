@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   formEndpoint: "https://script.google.com/macros/s/AKfycbyRfX3fHiuI9nM9ZMnbbBqa18U6yKXeRoBsYw1B7CVrVUaxjOREZrYS-I-XtD-ic-Lp7Q/exec",
 
   /* Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". */
-  ga4: "",
+  ga4: "G-XELF548B2X",
 
   /* Microsoft Clarity project ID, e.g. "abcdefghij". */
   clarity: "",

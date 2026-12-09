@@ -272,7 +272,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
-        show('is-ok', CFG.msgOk || 'Thank you. Your inquiry is in — I reply within one business day.');
+        show('is-ok', CFG.msgOk || 'Thank you. Your inquiry is in — I will reply personally.');
         track('project_inquiry_submitted', { page: location.pathname, service: (payload.service || '') });
         var okBox = document.getElementById('formSuccess');
         if (okBox) { okBox.hidden = false; }
