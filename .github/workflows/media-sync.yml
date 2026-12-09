@@ -1,0 +1,36 @@
+name: media-sync
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the five videos
+        run: |
+          set -euo pipefail
+          mkdir -p media
+          curl -sSL --retry 3 -o media/tgi-fridays-testimonials.mp4 "https://drive.usercontent.google.com/download?id=1U4pOFYwGHeDAqhV4g0WdMC0WTuBVhKHO&export=download"
+          curl -sSL --retry 3 -o media/fish-market-testimonials.mp4 "https://drive.usercontent.google.com/download?id=1U9cjx5YMqu7QtRrrlKKCCN-QdYBB_BbY&export=download"
+          curl -sSL --retry 3 -o media/kfc-branch-opening.mp4 "https://drive.usercontent.google.com/download?id=1h69DnzU8NAC0acuqtiTA5nvMpsRjZNcn&export=download"
+          curl -sSL --retry 3 -o media/nile-motors-skoda-kodiak-ad.mp4 "https://drive.usercontent.google.com/download?id=1_nzNc9QQYxN3JWadxdtlTBspnLrjQzqr&export=download"
+          curl -sSL --retry 3 -o media/nile-motors-mercedes-c180-premium-ad.mp4 "https://drive.usercontent.google.com/download?id=1LICp8pr8HeStD0E-0SH5XU1JRZ62WWgf&export=download"
+          ls -l media
+      - name: Put the new pages in place
+        run: |
+          set -euo pipefail
+          git rm -f --ignore-unmatch media/3-kfc.mp4
+          for f in index.html ar.html; do
+            src=$(ls -1 -- *-"$f" 2>/dev/null | head -1 || true)
+            if [ -n "${src:-}" ]; then git mv -f "$src" "$f"; fi
+          done
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "ahmedbagoury"
+          git config user.email "bagouri.ahmed@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add media production section and the five videos"
+          git push
