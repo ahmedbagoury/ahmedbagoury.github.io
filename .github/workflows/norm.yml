@@ -20,10 +20,18 @@ jobs:
           for f in [0-9]*-index.html [0-9]*-ar.html [0-9]*-sitemap.xml; do
             if [ -e "$f" ]; then rm -f "$f"; changed=1; fi
           done
+          for f in media/[0-9]*-brand-*.jpg; do
+            if [ -e "$f" ]; then
+              new=$(echo "$f" | sed -E 's#media/[0-9]+-#media/#')
+              echo "mv $f -> $new"
+              mv -f "$f" "$new"
+              changed=1
+            fi
+          done
           if [ "$changed" = "1" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Apply uploaded pages to index.html, ar.html and sitemap.xml"
+            git commit -m "Apply uploaded files to their real filenames"
             git push
           fi
