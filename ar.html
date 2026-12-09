@@ -315,6 +315,18 @@
   .work-card.is-text .mark i{font-style:normal;font-family:var(--display);font-weight:500;font-size:clamp(.95rem,1.35vw,1.18rem);
     letter-spacing:.02em;color:var(--muted);margin-top:9px}
   .work-card[hidden]{display:none}
+  .work-card.brand-card{width:100%;margin:0;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .work-card.brand-card .case{text-decoration:none}
+  .work-card.brand-card:hover .case{text-decoration:underline;text-underline-offset:3px}
+  .board-modal{position:fixed;inset:0;z-index:300;display:none;overflow:auto;overscroll-behavior:contain;padding:clamp(10px,3vw,40px);background:rgba(9,9,11,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .board-modal:not([hidden]){display:block}
+  .board-modal .board-shell{max-width:1040px;margin:0 auto;background:var(--panel);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden}
+  .board-modal .board-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .board-modal .board-bar p{margin:0;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .board-modal .board-close{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--body);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;cursor:pointer}
+  .board-modal .board-close:hover{color:var(--ink);border-color:var(--ink)}
+  .board-modal img{display:block;width:100%;height:auto;background:#0b0b0d}
+  body.board-lock{overflow:hidden}
   .works-foot{margin-top:30px}
   @media (max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){.works{grid-template-columns:1fr;gap:30px}}
@@ -609,6 +621,7 @@
 
       <div class="filters" role="group" aria-label="Filter work by category" data-reveal>
         <button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-filter="branding" aria-pressed="false">الهوية البصرية</button>
         <button class="chip" type="button" data-filter="digital" aria-pressed="false">منتجات رقمية</button>
         <button class="chip" type="button" data-filter="uxui" aria-pressed="false">تجربة المستخدم</button>
         <button class="chip" type="button" data-filter="websites" aria-pressed="false">مواقع</button>
@@ -620,6 +633,34 @@
            swap the image source token, the title, the one-line description and the Behance URL.
            A card with no cover image uses class "work-card is-text" with a typographic .shot. -->
       <div class="works" id="works">
+        <div class="work-group" data-cat="branding" data-reveal>
+          <p class="eyebrow">الهوية البصرية</p>
+        </div>
+        <button class="work-card brand-card" type="button" data-cat="branding" data-board="media/brand-oloufana.jpg" data-board-title="Oloufana Productions" data-board-alt="لوحة تصميم شعار وهوية Oloufana Productions" data-reveal>
+          <span class="shot"><img src="media/brand-oloufana-cover.jpg" alt="غلاف شعار Oloufana Productions" loading="lazy" decoding="async"></span>
+          <h3>Oloufana Productions</h3>
+          <p>تصميم شعار وهوية بصرية.</p>
+          <span class="case">اعرض لوحة المشروع <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="work-card brand-card" type="button" data-cat="branding" data-board="media/brand-amp.jpg" data-board-title="AMP Suspension" data-board-alt="لوحة تصميم شعار وهوية AMP Suspension" data-reveal>
+          <span class="shot"><img src="media/brand-amp-cover.jpg" alt="غلاف شعار AMP Suspension" loading="lazy" decoding="async"></span>
+          <h3>AMP Suspension</h3>
+          <p>تصميم شعار وهوية بصرية.</p>
+          <span class="case">اعرض لوحة المشروع <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="work-card brand-card" type="button" data-cat="branding" data-board="media/brand-talatasher.jpg" data-board-title="Talatasher 13" data-board-alt="لوحة تصميم شعار وهوية Talatasher 13" data-reveal>
+          <span class="shot"><img src="media/brand-talatasher-cover.jpg" alt="غلاف شعار Talatasher 13" loading="lazy" decoding="async"></span>
+          <h3>Talatasher 13</h3>
+          <p>تصميم شعار وهوية بصرية.</p>
+          <span class="case">اعرض لوحة المشروع <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="work-card brand-card" type="button" data-cat="branding" data-board="media/brand-raha.jpg" data-board-title="Raha" data-board-alt="لوحة تصميم شعار وهوية Raha" data-reveal>
+          <span class="shot"><img src="media/brand-raha-cover.jpg" alt="غلاف شعار Raha" loading="lazy" decoding="async"></span>
+          <h3>Raha</h3>
+          <p>تصميم شعار وهوية بصرية.</p>
+          <span class="case">اعرض لوحة المشروع <span aria-hidden="true">→</span></span>
+        </button>
+
         <div class="work-group" data-cat="digital" data-reveal>
           <p class="eyebrow">منتجات رقمية</p>
         </div>
@@ -950,6 +991,44 @@
       });
     });
 
+    // branding project boards: open the project board inside the page
+    function initBoardModal(){
+      var modal=document.getElementById('boardModal');
+      if(!modal) return;
+      var img=modal.querySelector('#boardImg'), title=modal.querySelector('#boardTitle'),
+          closeBtn=modal.querySelector('.board-close'), last=null;
+      function close(){
+        modal.hidden=true;
+        document.body.classList.remove('board-lock');
+        img.removeAttribute('src');
+        if(last){ try{ last.focus(); }catch(e){} last=null; }
+      }
+      function open(card){
+        last=card;
+        var src=card.getAttribute('data-board'),
+            name=card.getAttribute('data-board-title')||'';
+        if(!src) return;
+        img.setAttribute('src', src);
+        img.setAttribute('alt', card.getAttribute('data-board-alt')||name);
+        title.textContent = name;
+        modal.hidden=false;
+        document.body.classList.add('board-lock');
+        modal.scrollTop=0;
+        try{ closeBtn.focus(); }catch(e){}
+      }
+      [].slice.call(document.querySelectorAll('.brand-card')).forEach(function(card){
+        card.addEventListener('click', function(){ open(card); });
+      });
+      modal.addEventListener('click', function(e){
+        if(e.target===modal || (e.target.closest && e.target.closest('.board-close'))) close();
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key==='Escape' && !modal.hidden) close();
+      });
+    }
+    if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', initBoardModal); }
+    else { initBoardModal(); }
+
     // scroll reveal: each element enters once, siblings staggered
     (function(){
       var root=document.documentElement;
@@ -1026,5 +1105,14 @@
     })();
   })();
 </script>
+<div class="board-modal" id="boardModal" role="dialog" aria-modal="true" aria-labelledby="boardTitle" hidden>
+  <div class="board-shell">
+    <div class="board-bar">
+      <p id="boardTitle">لوحة المشروع</p>
+      <button class="board-close" type="button" aria-label="إغلاق لوحة المشروع">إغلاق</button>
+    </div>
+    <img id="boardImg" alt="" loading="lazy" decoding="async">
+  </div>
+</div>
 </body>
 </html>
