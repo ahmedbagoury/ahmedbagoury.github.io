@@ -10,12 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack site-assets.zip
+      - name: Unpack the assets bundle
         run: |
           set -e
-          if [ ! -f site-assets.zip ]; then echo "no site-assets.zip present"; exit 0; fi
-          python3 -c "import zipfile; zipfile.ZipFile('site-assets.zip').extractall('.')"
-          rm -f site-assets.zip
+          Z=$(ls site-assets.zip media/site-assets.zip assets/site-assets.zip 2>/dev/null | head -1)
+          if [ -z "$Z" ]; then echo "no assets bundle present"; exit 0; fi
+          echo "unpacking $Z"
+          python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall('.')" "$Z"
+          rm -f "$Z"
           git config user.name "Ahmed Bagoury"
           git config user.email "bagouri.ahmed@gmail.com"
           git add -A
