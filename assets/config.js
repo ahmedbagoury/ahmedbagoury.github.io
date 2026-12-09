@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
      it looks like https://formspree.io/f/abcdwxyz).
      Until this is filled in, the form opens the visitor's email app with the
      inquiry pre-filled and addressed to contactEmail, so no lead is lost. */
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyRfX3fHiuI9nM9ZMnbbBqa18U6yKXeRoBsYw1B7CVrVUaxjOREZrYS-I-XtD-ic-Lp7Q/exec",
 
   /* Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". */
   ga4: "",
