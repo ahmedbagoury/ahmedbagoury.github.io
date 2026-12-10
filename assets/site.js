@@ -11,8 +11,10 @@
   /* ---------- analytics ---------- */
   function track(name, params) {
     try {
-      if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      /* Send each event exactly once. gtag('event') already lands in dataLayer,
+         so pushing the object as well would double every event. */
       if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+      else if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, params || {}));
     } catch (e) { /* analytics must never break the page */ }
   }
   window.siteTrack = track;
