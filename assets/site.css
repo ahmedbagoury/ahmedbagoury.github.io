@@ -344,7 +344,7 @@ html[lang="ar"] .hero-meta{font-size:.85rem}
   line-height:1.5;
 }
 html[lang="ar"] .trust-lbl{letter-spacing:0;font-size:.78rem;font-weight:600}
-.marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.marquee{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .track{display:flex;width:max-content;animation:slide 46s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .set{display:flex;align-items:center;gap:clamp(26px,3.6vw,54px);padding-inline-end:clamp(26px,3.6vw,54px)}
