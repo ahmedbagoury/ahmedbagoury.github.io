@@ -240,7 +240,7 @@ SITE = {
     "boards": {
         "oloufana": {"desc": "Logo design &amp; brand identity."},
         "amp": {"desc": "Logo design &amp; brand identity."},
-        "talatasher": {"desc": "Logo design &amp; brand identity."},
+        "nile-motors": {"desc": "Brand identity and marketing for Nile Motors, across the Skoda and Mercedes-Benz campaigns."},
         "raha": {"desc": "Logo design &amp; brand identity."},
     },
 
@@ -588,17 +588,17 @@ SITE = {
                        'h': 'The project documents',
                        'body': ['The four project documents: the cover, the website, the business model and the social '
                                 'media work. Each one opens full size inside the page — nothing sends you off-site.'],
-                       'docs': [{'src': '/media/nile-cover.webp', 'w': 1400, 'h': 1400, 'label': 'Cover',
+                       'docs': [{'src': '/media/nile-cover.webp', 'w': 1100, 'h': 1100, 'label': 'Cover',
                                  'alt': 'Nile Motors project cover: the yellow mark on black',
                                  'note': 'Project cover', 'small': True},
-                                {'src': '/media/nile-website.webp', 'w': 1400, 'h': 4098, 'label': 'Website',
+                                {'src': '/media/nile-website.webp', 'w': 1100, 'h': 3220, 'label': 'Website',
                                  'alt': 'Nile Motors website: home page, model listings, model pages and the '
                                         'booking form', 'note': 'Website'},
-                                {'src': '/media/nile-business-model.webp', 'w': 1400, 'h': 1697,
+                                {'src': '/media/nile-business-model.webp', 'w': 1100, 'h': 1333,
                                  'label': 'Business model',
                                  'alt': 'Nile Motors business model: the model on one page, with the pillars '
                                         'and how they connect', 'note': 'Business model'},
-                                {'src': '/media/nile-social-media.webp', 'w': 1400, 'h': 4098,
+                                {'src': '/media/nile-social-media.webp', 'w': 1100, 'h': 3220,
                                  'label': 'Social media',
                                  'alt': 'Nile Motors social media work: campaign posts and offers',
                                  'note': 'Social media'}]},

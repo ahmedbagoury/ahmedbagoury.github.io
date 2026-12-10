@@ -240,7 +240,7 @@ SITE = {
     "boards": {
         "oloufana": {"desc": "تصميم شعار وهوية بصرية."},
         "amp": {"desc": "تصميم شعار وهوية بصرية."},
-        "talatasher": {"desc": "تصميم شعار وهوية بصرية."},
+        "nile-motors": {"desc": "هوية بصرية وتسويق لـ Nile Motors، ضمن حملات Skoda وMercedes-Benz."},
         "raha": {"desc": "تصميم شعار وهوية بصرية."},
     },
 
@@ -579,17 +579,17 @@ SITE = {
                        'h': 'ملفات المشروع',
                        'body': ['ملفات المشروع الأربعة: الغلاف، والموقع، ونموذج العمل، وشغل السوشيال ميديا. كل ملف '
                                 'يُفتح بالحجم الكامل داخل الصفحة — ولا شيء يخرج بالزائر خارج الموقع.'],
-                       'docs': [{'src': '/media/nile-cover.webp', 'w': 1400, 'h': 1400, 'label': 'الغلاف',
+                       'docs': [{'src': '/media/nile-cover.webp', 'w': 1100, 'h': 1100, 'label': 'الغلاف',
                                  'alt': 'غلاف مشروع Nile Motors: العلامة الصفراء على أسود',
                                  'note': 'غلاف المشروع', 'small': True},
-                                {'src': '/media/nile-website.webp', 'w': 1400, 'h': 4098, 'label': 'الموقع',
+                                {'src': '/media/nile-website.webp', 'w': 1100, 'h': 3220, 'label': 'الموقع',
                                  'alt': 'موقع Nile Motors: الصفحة الرئيسية وقوائم الموديلات وصفحات الموديل '
                                         'ونموذج الحجز', 'note': 'الموقع'},
-                                {'src': '/media/nile-business-model.webp', 'w': 1400, 'h': 1697,
+                                {'src': '/media/nile-business-model.webp', 'w': 1100, 'h': 1333,
                                  'label': 'نموذج العمل',
                                  'alt': 'نموذج عمل Nile Motors: النموذج في صفحة واحدة مع الركائز وطريقة '
                                         'ارتباطها', 'note': 'نموذج العمل'},
-                                {'src': '/media/nile-social-media.webp', 'w': 1400, 'h': 4098,
+                                {'src': '/media/nile-social-media.webp', 'w': 1100, 'h': 3220,
                                  'label': 'السوشيال ميديا',
                                  'alt': 'شغل Nile Motors على السوشيال ميديا: بوستات الحملات والعروض',
                                  'note': 'السوشيال ميديا'}]},

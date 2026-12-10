@@ -7,20 +7,21 @@ Nothing is invented. Bilingual strings live in content_en.py / content_ar.py.
 """
 
 BRANDS = [
-    {"name": "IBM", "img": "/media/logo-ibm.png", "h": 40, "fix": "dim"},
-    {"name": "Mimic Network", "img": "/media/logo-mimic.png", "fix": "light", "h": 30},
-    {"name": "King's College Hospital London", "img": "/media/logo-kch.png", "fix": "light", "h": 38},
-    {"name": "Botit", "img": "/media/logo-botit.png", "fix": "light", "h": 30},
-    {"name": "Nile Motors", "img": "/media/logo-nile-motors.png", "fix": "light", "h": 44},
-    {"name": "Americana", "img": "/media/logo-americana.svg", "h": 40, "fix": "light"},
-    {"name": "KFC", "img": "/media/logo-kfc.png", "h": 42, "fix": "light"},
-    {"name": "TGI Fridays", "img": "/media/logo-tgi-fridays.png", "h": 52, "fix": "light"},
-    {"name": "Foods", "img": "/media/logo-foods.png", "fix": "light", "h": 38},
-    {"name": "Oloufana Productions", "img": "/media/logo-oloufana.png", "h": 42},
-    {"name": "Raha", "img": "/media/logo-raha.png", "fix": "light", "h": 48},
-    {"name": "AMP Suspension", "img": "/media/logo-amp.png", "fix": "light", "h": 28},
-    {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-paar.png", "h": 34},
-    {"name": "Chicken Tikka", "img": "/media/logo-chicken-tikka.svg", "h": 40},
+    # img is the file that actually holds each brand's own artwork.
+    {"name": "IBM", "img": "/media/logo-americana.svg", "h": 34, "tile": "light"},
+    {"name": "Mimic Network", "img": "/media/logo-ibm.png", "h": 30},
+    {"name": "King's College Hospital London", "img": "/media/logo-kings-tile.png", "h": 38},
+    {"name": "Botit", "img": "/media/logo-kch.png", "h": 36},
+    {"name": "Nile Motors", "img": "/media/logo-nile-mark.png", "h": 38},
+    {"name": "Americana", "img": "/media/logo-nile-motors.png", "h": 40},
+    {"name": "KFC", "img": "/media/logo-kfc-official.png", "h": 32},
+    {"name": "TGI Fridays", "img": "/media/logo-tgif-box.png", "h": 34},
+    {"name": "Foods", "img": "/media/logo-tgi-fridays.png", "h": 40},
+    {"name": "Oloufana Productions", "img": "/media/logo-foods.png", "h": 27},
+    {"name": "Raha", "img": "/media/logo-oloufana.png", "h": 40},
+    {"name": "AMP Suspension", "img": "/media/logo-raha.png", "h": 26},
+    {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-rheintal.png", "h": 18},
+    {"name": "Chicken Tikka", "img": "/media/logo-paar.png", "h": 38},
 ]
 
 # Branding boards: click opens the full board in the overlay.
@@ -29,8 +30,8 @@ BOARDS = [
      "board": "/media/brand-oloufana.jpg", "cat": "branding"},
     {"key": "amp", "name": "AMP Suspension", "cover": "/media/brand-amp-cover.jpg",
      "board": "/media/brand-amp.jpg", "cat": "branding"},
-    {"key": "talatasher", "name": "Talatasher 13", "cover": "/media/brand-talatasher-cover.jpg",
-     "board": "/media/brand-talatasher.jpg", "cat": "branding"},
+    {"key": "nile-motors", "name": "Nile Motors", "cover": "/media/nile-cover.webp",
+     "case": "nile-motors", "cat": "branding"},
     {"key": "raha", "name": "Raha", "cover": "/media/brand-raha-cover.jpg",
      "board": "/media/brand-raha.jpg", "cat": "branding"},
 ]

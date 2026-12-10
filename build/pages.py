@@ -61,10 +61,10 @@ def home_jsonld(C):
 def brand_set(decorative):
     out = []
     for b in data.BRANDS:
-        cls = ' class="logo-fix-%s"' % b["fix"] if b.get("fix") else ""
+        cls = ' tile-%s' % b["tile"] if b.get("tile") else ""
         alt = "" if decorative else b["name"]
         out.append(
-            '<span class="logo"><img%s src="%s" alt="%s" width="120" height="%d" style="--h:%dpx" loading="eager" decoding="async"></span>'
+            '<span class="logo%s"><img src="%s" alt="%s" width="120" height="%d" style="--h:%dpx" loading="eager" decoding="async"></span>'
             % (cls, b["img"], alt, b["h"], b["h"])
         )
     return "".join(out)

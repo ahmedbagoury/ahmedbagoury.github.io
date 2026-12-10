@@ -49,7 +49,7 @@ def head(C, *, path, title, desc, og, jsonld=None, noindex=False):
 <link rel="apple-touch-icon" href="/og-en.png">
 <link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261210b">
+<link rel="stylesheet" href="/assets/site.css?v=20261210g">
 <script>try{{var t=localStorage.getItem('ab-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 {ld}"""
 
@@ -231,6 +231,18 @@ def board_cards(C):
     out = []
     for b in __import__("data").BOARDS:
         d = C["boards"][b["key"]]
+        if b.get("case"):
+            href = f'/work/{b["case"]}/' if C.get("lang") == "en" else f'/work/{b["case"]}/ar/'
+            out.append(f"""<a class="card" href="{href}" data-reveal>
+      <span class="shot"><img src="{b['cover']}" alt="{b['name']}" loading="lazy" decoding="async"></span>
+      <span class="body">
+        <span class="cat">{C['work']['groups']['branding']['label']}</span>
+        <h3>{b['name']}</h3>
+        <p>{d['desc']}</p>
+        <span class="case">{C['work']['cta_case']} {ARROW}</span>
+      </span>
+    </a>""")
+            continue
         out.append(f"""<button class="card" type="button" data-board="{b['board']}" data-board-title="{b['name']}" data-board-alt="{b['name']} identity board" data-reveal>
       <span class="shot"><img src="{b['cover']}" alt="{b['name']} logo" loading="lazy" decoding="async"></span>
       <span class="body">
@@ -267,6 +279,7 @@ def film_cards(C, lang="en"):
         p = C["films"][f["key"]]
         vertical = " vertical" if f.get("vertical") else ""
         case = f.get("case")
+        case_cta = f'<span class="case"><a class="link" href="{f"/work/{case}/" if C.get("lang") == "en" else f"/work/{case}/ar/"}">{C["work"]["cta_case"]} {ARROW}</a></span>' if case else ""
         if case:
             href = f'/work/{case}/' if C.get("lang") == "en" else f'/work/{case}/ar/'
             title_html = f'<h3><a class="link" href="{href}">{p["title"]} {ARROW}</a></h3>'
@@ -281,6 +294,7 @@ def film_cards(C, lang="en"):
         {title_html}
         <p>{p['desc']}</p>
         <span class="tags"><span>{p['tag']}</span><span>{f['dur']}</span></span>
+        {case_cta}
       </figcaption>
     </figure>""")
     return '<div class="films">' + "\n".join(out) + "</div>"
@@ -342,7 +356,7 @@ def page(C, *, path, title, desc, body, og="/og-en.png", jsonld=None, noindex=Fa
 {footer(C, home_base)}
 {board_modal(C)}
 <script src="/assets/config.js"></script>
-<script src="/assets/site.js?v=20261210b" defer></script>
+<script src="/assets/site.js?v=20261210g" defer></script>
 </body>
 </html>
 """
