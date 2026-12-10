@@ -290,17 +290,11 @@
     });
   }
 
-  /* ---------- analytics loader (only when IDs are configured) ---------- */
-  if (CFG.ga4) {
-    var g = document.createElement('script');
-    g.async = true;
-    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4);
-    document.head.appendChild(g);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', CFG.ga4, { anonymize_ip: true });
-  }
+  /* ---------- analytics ----------
+     The Google tag is installed statically in the page head (build/render.py,
+     GOOGLE_TAG) so there is exactly one gtag.js per page: his Google tag
+     GTM-MHPBM5XD, with the GA4 property G-XELF548B2X configured in the same
+     snippet. Do not load a second gtag.js here. */
   if (CFG.clarity) {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };

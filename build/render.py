@@ -22,6 +22,7 @@ def head(C, *, path, title, desc, og, jsonld=None, noindex=False):
         ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")) + "</script>\n"
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
     return f"""<meta charset="utf-8">
+{GOOGLE_TAG}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -49,7 +50,7 @@ def head(C, *, path, title, desc, og, jsonld=None, noindex=False):
 <link rel="apple-touch-icon" href="/og-en.png">
 <link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261210n">
+<link rel="stylesheet" href="/assets/site.css?v=20261210o">
 <script>try{{var t=localStorage.getItem('ab-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 {ld}"""
 
@@ -340,6 +341,21 @@ def breadcrumbs(items):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
 
 
+GTM_ID = "GTM-MHPBM5XD"       # his Google tag (Google Tag Manager container)
+GA4_ID = "G-XELF548B2X"       # the GA4 property already collecting for this site
+GOOGLE_TAG = (
+    "<!-- Google tag (gtag.js) -->\n"
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GTM_ID + '"></script>\n'
+    "<script>\n"
+    "  window.dataLayer = window.dataLayer || [];\n"
+    "  function gtag(){dataLayer.push(arguments);}\n"
+    "  gtag('js', new Date());\n"
+    "  gtag('config', '" + GA4_ID + "', { anonymize_ip: true });\n"
+    "</script>\n"
+    "<!-- End Google tag -->"
+)
+
+
 def page(C, *, path, title, desc, body, og="/og-en.png", jsonld=None, noindex=False):
     lang = C["lang"]
     home_base = "/" if lang == "en" else "/ar.html"
@@ -356,7 +372,7 @@ def page(C, *, path, title, desc, body, og="/og-en.png", jsonld=None, noindex=Fa
 {footer(C, home_base)}
 {board_modal(C)}
 <script src="/assets/config.js"></script>
-<script src="/assets/site.js?v=20261210n" defer></script>
+<script src="/assets/site.js?v=20261210o" defer></script>
 </body>
 </html>
 """
