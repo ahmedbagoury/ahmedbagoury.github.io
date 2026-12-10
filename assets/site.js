@@ -95,7 +95,12 @@
 
     var openBoard = function (btn) {
       lastFocus = btn;
+      mImg.style.maxWidth = '';
+      mImg.onload = function () {
+        if (mImg.naturalWidth) mImg.style.maxWidth = mImg.naturalWidth + 'px';
+      };
       mImg.src = btn.getAttribute('data-board');
+      if (mImg.complete && mImg.naturalWidth) mImg.style.maxWidth = mImg.naturalWidth + 'px';
       mImg.alt = btn.getAttribute('data-board-alt') || '';
       mTitle.textContent = btn.getAttribute('data-board-title') || '';
       modal.classList.add('is-open');

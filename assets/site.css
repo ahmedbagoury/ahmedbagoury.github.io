@@ -619,7 +619,7 @@ html[lang="ar"] .foot-col h4{letter-spacing:0;font-size:.8rem;font-weight:600}
 }
 .modal-close:hover{background:rgba(255,255,255,.1)}
 .modal-img{overflow:auto;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);background:#000}
-.modal-img img{width:100%;height:auto;display:block}
+.modal-img img{width:100%;height:auto;display:block;margin:0 auto}
 
 /* ---------- Reveal ---------- */
 [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
