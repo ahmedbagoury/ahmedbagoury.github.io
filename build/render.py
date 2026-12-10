@@ -50,7 +50,7 @@ def head(C, *, path, title, desc, og, jsonld=None, noindex=False):
 <link rel="apple-touch-icon" href="/og-en.png">
 <link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261210p">
+<link rel="stylesheet" href="/assets/site.css?v=20261210q">
 <script>try{{var t=localStorage.getItem('ab-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 {ld}"""
 
@@ -341,11 +341,11 @@ def breadcrumbs(items):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
 
 
-GTM_ID = "GTM-MHPBM5XD"       # his Google tag (Google Tag Manager container)
-GA4_ID = "G-XELF548B2X"       # the GA4 property already collecting for this site
+GTM_ID = "GTM-MHPBM5XD"       # his Google tag container; its only GA4 destination is another property
+GA4_ID = "G-XELF548B2X"       # the property he chose to keep; the site's single Google tag points here
 GOOGLE_TAG = (
     "<!-- Google tag (gtag.js) -->\n"
-    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GTM_ID + '"></script>\n'
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA4_ID + '"></script>\n'
     "<script>\n"
     "  window.dataLayer = window.dataLayer || [];\n"
     "  function gtag(){dataLayer.push(arguments);}\n"
@@ -372,7 +372,7 @@ def page(C, *, path, title, desc, body, og="/og-en.png", jsonld=None, noindex=Fa
 {footer(C, home_base)}
 {board_modal(C)}
 <script src="/assets/config.js"></script>
-<script src="/assets/site.js?v=20261210p" defer></script>
+<script src="/assets/site.js?v=20261210q" defer></script>
 </body>
 </html>
 """
