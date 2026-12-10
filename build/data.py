@@ -15,7 +15,7 @@ BRANDS = [
     {"name": "Americana", "img": "/media/logo-nile-motors.png", "h": 30},
     {"name": "KFC", "img": "/media/logo-kfc-official.png", "h": 28},
     {"name": "TGI Fridays", "img": "/media/logo-tgif-box.png", "h": 28},
-    {"name": "GeFoods", "img": "/media/logo-gefoods.png", "h": 30},
+    {"name": "GeFoods", "img": "/media/logo-gefoods.png", "h": 38},
     {"name": "Oloufana Productions", "img": "/media/logo-foods.png", "h": 30},
     {"name": "Raha", "img": "/media/logo-raha-brand.png", "h": 44},
     {"name": "AMP Suspension", "img": "/media/logo-raha.png", "h": 30},
