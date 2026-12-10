@@ -90,8 +90,8 @@ def home(C):
         by_cat.setdefault(p["cat"], []).append(p)
 
     work_html = group_head(C, "branding", C["work"]["count_label"].format(n=len(data.BOARDS))) + board_cards(C)
-    work_html += group_head(C, "uxui", C["work"]["count_label"].format(n=len(by_cat["uxui"]))) + work_cards(C, by_cat["uxui"], "three")
-    work_html += group_head(C, "apps", C["work"]["count_label"].format(n=len(by_cat["apps"]))) + work_cards(C, by_cat["apps"], "four")
+    work_html += group_head(C, "uxui", C["work"]["count_label"].format(n=len(by_cat["uxui"]))) + work_cards(C, by_cat["uxui"], "three", C["lang"])
+    work_html += group_head(C, "apps", C["work"]["count_label"].format(n=len(by_cat["apps"]))) + work_cards(C, by_cat["apps"], "four", C["lang"])
 
     ab = C["about"]
     facts = "".join(f'<div class="fact"><dt>{f["k"]}</dt><dd>{f["v"]}</dd></div>' for f in ab["facts"])
@@ -293,7 +293,7 @@ def landing(C, slug):
         proof_html = site_cards(C)
     else:
         items = [p for p in data.PROJECTS if p["key"] in proof["keys"]]
-        proof_html = work_cards(C, items, "three")
+        proof_html = work_cards(C, items, "three", C["lang"])
 
     return f"""<section class="page-hero">
   <div class="shell">
