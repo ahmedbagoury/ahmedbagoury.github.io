@@ -8,19 +8,19 @@ Nothing is invented. Bilingual strings live in content_en.py / content_ar.py.
 
 BRANDS = [
     # img is the file that actually holds each brand's own artwork.
-    {"name": "Mimic Network", "img": "/media/logo-ibm.png", "h": 30},
-    {"name": "King's College Hospital London", "img": "/media/logo-kings-tile.png", "h": 38},
-    {"name": "Botit", "img": "/media/logo-kch.png", "h": 36},
-    {"name": "Nile Motors", "img": "/media/logo-nile-mark.png", "h": 38},
-    {"name": "Americana", "img": "/media/logo-nile-motors.png", "h": 40},
-    {"name": "KFC", "img": "/media/logo-kfc-official.png", "h": 32},
-    {"name": "TGI Fridays", "img": "/media/logo-tgif-box.png", "h": 34},
-    {"name": "Foods", "img": "/media/logo-tgi-fridays.png", "h": 40},
-    {"name": "Oloufana Productions", "img": "/media/logo-foods.png", "h": 27},
-    {"name": "Raha", "img": "/media/logo-oloufana.png", "h": 40},
-    {"name": "AMP Suspension", "img": "/media/logo-raha.png", "h": 26},
-    {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-rheintal.png", "h": 20},
-    {"name": "Chicken Tikka", "img": "/media/logo-paar.png", "h": 38},
+    {"name": "Mimic Network", "img": "/media/logo-ibm.png", "h": 28},
+    {"name": "King's College Hospital London", "img": "/media/logo-kings-tile.png", "h": 42},
+    {"name": "Botit", "img": "/media/logo-kch.png", "h": 30},
+    {"name": "Nile Motors", "img": "/media/logo-nile-mark.png", "h": 36},
+    {"name": "Americana", "img": "/media/logo-nile-motors.png", "h": 30},
+    {"name": "KFC", "img": "/media/logo-kfc-official.png", "h": 28},
+    {"name": "TGI Fridays", "img": "/media/logo-tgif-box.png", "h": 28},
+    {"name": "Foods", "img": "/media/logo-tgi-fridays.png", "h": 34},
+    {"name": "Oloufana Productions", "img": "/media/logo-foods.png", "h": 30},
+    {"name": "Raha", "img": "/media/logo-oloufana.png", "h": 34},
+    {"name": "AMP Suspension", "img": "/media/logo-raha.png", "h": 30},
+    {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-rheintal.png", "h": 32},
+    {"name": "Chicken Tikka", "img": "/media/logo-paar.png", "h": 34},
 ]
 
 # Branding boards: click opens the full board in the overlay.

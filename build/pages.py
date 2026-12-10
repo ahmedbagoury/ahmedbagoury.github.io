@@ -64,7 +64,7 @@ def brand_set(decorative):
         cls = ' tile-%s' % b["tile"] if b.get("tile") else ""
         alt = "" if decorative else b["name"]
         out.append(
-            '<span class="logo%s"><img src="%s" alt="%s" width="120" height="%d" style="--h:%dpx" loading="eager" decoding="async"></span>'
+            '<span class="logo%s"><img src="%s" alt="%s" height="%d" style="--h:%dpx" loading="eager" decoding="async"></span>'
             % (cls, b["img"], alt, b["h"], b["h"])
         )
     return "".join(out)

@@ -349,9 +349,7 @@ html[lang="ar"] .trust-lbl{letter-spacing:0;font-size:.78rem;font-weight:600}
 .marquee:hover .track{animation-play-state:paused}
 .set{display:flex;align-items:center;gap:clamp(26px,3.6vw,54px);padding-inline-end:clamp(26px,3.6vw,54px)}
 .logo{display:flex;align-items:center;flex:none}
-.logo img{height:var(--h,28px);width:auto;border-radius:8px}
-.logo.tile-dark img{background:#0E0E10;padding:6px 9px}
-.logo.tile-light img{background:#F4F1EA;padding:6px 9px}
+.logo img{height:var(--h,28px);width:auto;max-width:none;flex:none;border-radius:0;background:none;padding:0}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes slide-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
 [dir="rtl"] .track{animation-name:slide-rtl}
