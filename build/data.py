@@ -8,7 +8,6 @@ Nothing is invented. Bilingual strings live in content_en.py / content_ar.py.
 
 BRANDS = [
     # img is the file that actually holds each brand's own artwork.
-    {"name": "IBM", "img": "/media/logo-americana.svg", "h": 34, "tile": "light"},
     {"name": "Mimic Network", "img": "/media/logo-ibm.png", "h": 30},
     {"name": "King's College Hospital London", "img": "/media/logo-kings-tile.png", "h": 38},
     {"name": "Botit", "img": "/media/logo-kch.png", "h": 36},
@@ -20,7 +19,7 @@ BRANDS = [
     {"name": "Oloufana Productions", "img": "/media/logo-foods.png", "h": 27},
     {"name": "Raha", "img": "/media/logo-oloufana.png", "h": 40},
     {"name": "AMP Suspension", "img": "/media/logo-raha.png", "h": 26},
-    {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-rheintal.png", "h": 18},
+    {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-rheintal.png", "h": 20},
     {"name": "Chicken Tikka", "img": "/media/logo-paar.png", "h": 38},
 ]
 
