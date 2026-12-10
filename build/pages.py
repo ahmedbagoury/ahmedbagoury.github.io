@@ -400,6 +400,19 @@ def gallery_html(images):
     return '<div class="cs-gallery">' + "\n".join(out) + "</div>"
 
 
+def docs_html(docs):
+    out = []
+    for d in docs:
+        cls = "cs-doc small" if d.get("small") else "cs-doc"
+        out.append(f'''<figure class="{cls}">
+      <button class="doc-open" type="button" data-board="{d['src']}" data-board-title="{d['label']}" data-board-alt="{d['alt']}" aria-label="{d['label']}">
+        <img src="{d['src']}" alt="{d['alt']}" width="{d['w']}" height="{d['h']}" loading="lazy" decoding="async">
+      </button>
+      <figcaption><b>{d['label']}</b><span>{d['note']} <span class="zoom" aria-hidden="true">⤢</span></span></figcaption>
+    </figure>''')
+    return '<div class="cs-docs">' + "\n".join(out) + "</div>"
+
+
 def case(C, slug):
     K = C["cases"][slug]
     home_base = "/" if C["lang"] == "en" else "/ar.html"
@@ -417,6 +430,8 @@ def case(C, slug):
             body += videos_html(s["videos"])
         if s.get("gallery"):
             body += gallery_html(s["gallery"])
+        if s.get("docs"):
+            body += docs_html(s["docs"])
         secs.append(f'<section class="cs-sec" id="{s["id"]}"><h2>{s["h"]}</h2>{body}</section>')
 
     others = [(sl, K2) for sl, K2 in C["cases"].items() if sl != slug]
