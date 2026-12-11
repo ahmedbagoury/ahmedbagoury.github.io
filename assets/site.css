@@ -399,6 +399,15 @@ html[lang="ar"] .trust-lbl{letter-spacing:0;font-size:.78rem;font-weight:600}
 .work-group-head .grp-note{font-size:.82rem;color:var(--muted);max-width:56ch;text-align:end;margin-inline-start:auto}
 @media (max-width:700px){.work-group-head .grp-note{display:none}}
 
+/* Phones: the services pillars and Selected work each carry 64px of vertical
+   padding, so the seam right under the last pillar's rule read as an empty
+   band rather than spacing. Trim the two paddings where they meet; the
+   desktop rhythm is untouched. */
+@media (max-width:700px){
+  #help{padding-bottom:36px}
+  #work{padding-top:44px}
+}
+
 .cards{display:grid;gap:clamp(14px,1.6vw,22px)}
 .cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
