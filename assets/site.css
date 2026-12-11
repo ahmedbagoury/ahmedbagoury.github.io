@@ -733,19 +733,21 @@ html[lang="ar"] .pager .t{font-family:'Cairo',sans-serif;font-weight:700}
 .cs-doc figcaption b{color:var(--ink);font-weight:600;font-size:.86rem}
 .cs-doc .zoom{opacity:.6}
 
-/* GROMETRIX (software section). The three frames are marked placeholders until
-   the project screens arrive: drop an <img> into a .gx-slot in place of the
-   .gx-ph div and the panel styling stops applying. */
+/* GROMETRIX (software section). The frames hold sample-report screens: the
+   verdict runs wide, then the two supporting screens at full width so the
+   report text stays readable. On phones the frames crop with object-fit and a
+   per-frame --gx-pos: showing less of the screen, not a smaller screen. */
 .gx-points{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px);margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none}
 .gx-points li{border-top:1px solid var(--line);padding-top:clamp(12px,1.4vw,16px);font-size:.95rem;line-height:1.6;color:var(--muted)}
-.gx-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(26px,3.4vw,40px)}
+.gx-gallery{display:grid;grid-template-columns:1fr;gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,3.4vw,40px)}
 .gx-slot{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);overflow:hidden}
-.gx-slot-lead{grid-column:1/-1}
 .gx-slot img{display:block;width:100%;height:auto}
-.gx-ph{position:relative;display:grid;place-items:center;aspect-ratio:16/10;margin:10px;border:1px dashed var(--line-2);border-radius:calc(var(--radius) - 4px)}
-.gx-ph-lbl{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.gx-ph-tag{position:absolute;top:10px;inset-inline-start:12px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.7}
-.gx-note{margin-top:clamp(14px,1.6vw,18px);font-size:.78rem;color:var(--muted)}
-@media (min-width:901px){.gx-slot-lead .gx-ph{aspect-ratio:21/9}}
-html[lang="ar"] .gx-ph-lbl,html[lang="ar"] .gx-ph-tag{letter-spacing:0}
-@media (max-width:700px){.gx-points{grid-template-columns:1fr;gap:14px}.gx-gallery{grid-template-columns:1fr}}
+.gx-1{--gx-pos:50% 0%}
+.gx-2{--gx-pos:33% 0%}
+.gx-3{--gx-pos:33% 0%}
+@media (max-width:700px){
+  .gx-points{grid-template-columns:1fr;gap:14px}
+  .gx-slot img{height:100%;object-fit:cover;object-position:var(--gx-pos,50% 0%)}
+  .gx-slot-lead{aspect-ratio:3/2}
+  .gx-slot:not(.gx-slot-lead){aspect-ratio:11/12}
+}
