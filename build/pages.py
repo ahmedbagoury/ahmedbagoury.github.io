@@ -70,6 +70,41 @@ def brand_set(decorative):
     return "".join(out)
 
 
+def grometrix_section(C):
+    """Software section. Image slots are marked placeholders until the project screens land:
+    replace the <div class="gx-ph"> inside a slot with
+    <img src="/media/gx-1.webp" width="1600" height="1000" alt="..."> ."""
+    g = C["grometrix"]
+    pts = "".join(f"<li>{x}</li>" for x in g["points"])
+    slots = []
+    slots.append(
+        f'<figure class="gx-slot gx-slot-lead"><div class="gx-ph" data-slot="1">'
+        f'<span class="gx-ph-tag">{g["slot_tag"]}</span>'
+        f'<span class="gx-ph-lbl">{g["slot_lead"]}</span></div></figure>')
+    for n in (2, 3):
+        slots.append(
+            f'<figure class="gx-slot"><div class="gx-ph" data-slot="{n}">'
+            f'<span class="gx-ph-tag">{g["slot_tag"]}</span>'
+            f'<span class="gx-ph-lbl">{g["slot"] % n}</span></div></figure>')
+    return f"""<section class="sec gx" id="grometrix">
+  <div class="shell shell-wide">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="eyebrow">{g['eyebrow']}</p>
+        <h2>{g['h2']}</h2>
+      </div>
+      <p class="sec-head-copy">{g['lead']}</p>
+    </div>
+    <ul class="gx-points" data-reveal>{pts}</ul>
+    <div class="gx-gallery" data-reveal>
+      {''.join(slots)}
+    </div>
+    <p class="gx-note">{g['note']}</p>
+  </div>
+</section>
+"""
+
+
 def home(C):
     h = C["hero"]
     meta = "".join(f"<li>{m}</li>" for m in h["meta"])
@@ -160,6 +195,8 @@ def home(C):
     {film_cards(C)}
   </div>
 </section>
+
+{grometrix_section(C)}
 
 <section class="sec" id="how">
   <div class="shell">
