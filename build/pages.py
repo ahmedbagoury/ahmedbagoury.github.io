@@ -63,29 +63,33 @@ def brand_set(decorative):
     for b in data.BRANDS:
         cls = ' tile-%s' % b["tile"] if b.get("tile") else ""
         alt = "" if decorative else b["name"]
-        out.append(
-            '<span class="logo%s"><img src="%s" alt="%s" height="%d" style="--h:%dpx" loading="eager" decoding="async"></span>'
-            % (cls, b["img"], alt, b["h"], b["h"])
-        )
+        if b.get("img_light"):
+            art = ('<img class="lg-w" src="%s" alt="%s" height="%d" style="--h:%dpx" loading="eager" decoding="async">'
+                   '<img class="lg-k" src="%s" alt="%s" height="%d" style="--h:%dpx" loading="eager" decoding="async">'
+                   % (b["img"], alt, b["h"], b["h"], b["img_light"], alt, b["h"], b["h"]))
+        else:
+            art = ('<img src="%s" alt="%s" height="%d" style="--h:%dpx" loading="eager" decoding="async">'
+                   % (b["img"], alt, b["h"], b["h"]))
+        out.append('<span class="logo%s">%s</span>' % (cls, art))
     return "".join(out)
 
 
 def grometrix_section(C):
-    """Software section. Image slots are marked placeholders until the project screens land:
-    replace the <div class="gx-ph"> inside a slot with
-    <img src="/media/gx-1.webp" width="1600" height="1000" alt="..."> ."""
+    """Software section. The three frames hold sample-report screens: the verdict
+    runs wide, then two supporting screens side by side. Each frame crops with
+    object-fit:cover and its own --gx-pos so the text stays legible on a phone
+    instead of shrinking to nothing."""
     g = C["grometrix"]
     pts = "".join(f"<li>{x}</li>" for x in g["points"])
-    slots = []
-    slots.append(
-        f'<figure class="gx-slot gx-slot-lead"><div class="gx-ph" data-slot="1">'
-        f'<span class="gx-ph-tag">{g["slot_tag"]}</span>'
-        f'<span class="gx-ph-lbl">{g["slot_lead"]}</span></div></figure>')
-    for n in (2, 3):
-        slots.append(
-            f'<figure class="gx-slot"><div class="gx-ph" data-slot="{n}">'
-            f'<span class="gx-ph-tag">{g["slot_tag"]}</span>'
-            f'<span class="gx-ph-lbl">{g["slot"] % n}</span></div></figure>')
+    shots = []
+    shots.append(
+        f'<figure class="gx-slot gx-slot-lead gx-1"><img src="{g["shots"][0]["src"]}" '
+        f'width="{g["shots"][0]["w"]}" height="{g["shots"][0]["h"]}" alt="{g["shots"][0]["alt"]}" '
+        f'loading="lazy" decoding="async"></figure>')
+    for i, shot in enumerate(g["shots"][1:], start=2):
+        shots.append(
+            f'<figure class="gx-slot gx-{i}"><img src="{shot["src"]}" width="{shot["w"]}" height="{shot["h"]}" '
+            f'alt="{shot["alt"]}" loading="lazy" decoding="async"></figure>')
     return f"""<section class="sec gx" id="grometrix">
   <div class="shell shell-wide">
     <div class="sec-head" data-reveal>
@@ -97,9 +101,8 @@ def grometrix_section(C):
     </div>
     <ul class="gx-points" data-reveal>{pts}</ul>
     <div class="gx-gallery" data-reveal>
-      {''.join(slots)}
+      {''.join(shots)}
     </div>
-    <p class="gx-note">{g['note']}</p>
   </div>
 </section>
 """
