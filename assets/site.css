@@ -735,22 +735,3 @@ html[lang="ar"] .pager .t{font-family:'Cairo',sans-serif;font-weight:700}
 .cs-doc figcaption{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding-top:.6rem;font-size:.76rem;color:var(--muted)}
 .cs-doc figcaption b{color:var(--ink);font-weight:600;font-size:.86rem}
 .cs-doc .zoom{opacity:.6}
-
-/* GROMETRIX (software section). The frames hold sample-report screens: the
-   verdict runs wide, then the two supporting screens at full width so the
-   report text stays readable. On phones the frames crop with object-fit and a
-   per-frame --gx-pos: showing less of the screen, not a smaller screen. */
-.gx-points{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px);margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none}
-.gx-points li{border-top:1px solid var(--line);padding-top:clamp(12px,1.4vw,16px);font-size:.95rem;line-height:1.6;color:var(--muted)}
-.gx-gallery{display:grid;grid-template-columns:1fr;gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,3.4vw,40px)}
-.gx-slot{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);overflow:hidden}
-.gx-slot img{display:block;width:100%;height:auto}
-.gx-1{--gx-pos:50% 0%}
-.gx-2{--gx-pos:33% 0%}
-.gx-3{--gx-pos:33% 0%}
-@media (max-width:700px){
-  .gx-points{grid-template-columns:1fr;gap:14px}
-  .gx-slot img{height:100%;object-fit:cover;object-position:var(--gx-pos,50% 0%)}
-  .gx-slot-lead{aspect-ratio:3/2}
-  .gx-slot:not(.gx-slot-lead){aspect-ratio:11/12}
-}
