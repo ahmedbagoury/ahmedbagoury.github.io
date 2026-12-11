@@ -21,6 +21,9 @@ BRANDS = [
     {"name": "AMP Suspension", "img": "/media/logo-raha.png", "h": 30},
     {"name": "Paar- und Familienberatung Rheintal", "img": "/media/logo-rheintal.png", "h": 32},
     {"name": "Chicken Tikka", "img": "/media/logo-paar.png", "h": 34},
+    # MO4Network publishes one white lockup (mo4-header.png on their own site, no vector).
+    # img_light is the same artwork in solid black for the light theme.
+    {"name": "MO4NETWORK", "img": "/media/logo-mo4.png", "img_light": "/media/logo-mo4-ink.png", "h": 40},
 ]
 
 # Branding boards: click opens the full board in the overlay.
