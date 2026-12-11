@@ -149,7 +149,7 @@ SITE = {
                 "and market research behind the work on this site, and it is used on websites and digital projects. "
                 "More modules are on the way.",
         "points": [
-            "Findings come from evidence. Each one is traced back to its source before it becomes a recommendation.",
+            "Findings are evidence-based, not opinion-led: what comes back is what the work turned up.",
             "Recommendations arrive prioritised, with the action plan attached, so the next step is not another meeting.",
             "It runs on my own projects: market analysis, competitor research, and the audits that start most engagements.",
         ],
