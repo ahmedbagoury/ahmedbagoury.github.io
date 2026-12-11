@@ -50,7 +50,7 @@ def head(C, *, path, title, desc, og, jsonld=None, noindex=False):
 <link rel="apple-touch-icon" href="/og-en.png">
 <link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261210q">
+<link rel="stylesheet" href="/assets/site.css?v=20261211b">
 <script>try{{var t=localStorage.getItem('ab-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 {ld}"""
 
@@ -372,7 +372,7 @@ def page(C, *, path, title, desc, body, og="/og-en.png", jsonld=None, noindex=Fa
 {footer(C, home_base)}
 {board_modal(C)}
 <script src="/assets/config.js"></script>
-<script src="/assets/site.js?v=20261210q" defer></script>
+<script src="/assets/site.js?v=20261211b" defer></script>
 </body>
 </html>
 """
