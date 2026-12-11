@@ -23,7 +23,7 @@ import content_ar  # noqa: E402
 
 BASE = render.BASE
 LANDS = ["brand-strategy", "digital-products", "web-development", "business-research"]
-CASES = ["botit", "lokal", "tgi-fridays", "nile-motors"]
+CASES = ["botit", "lokal", "tgi-fridays", "nile-motors", "dukkanify"]
 
 
 def out_path(url):
