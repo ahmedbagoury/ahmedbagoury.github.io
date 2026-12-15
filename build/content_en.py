@@ -14,7 +14,7 @@ SITE = {
     "portrait": "/media/portrait-hero.jpg",
     "portrait_about": "/media/portrait-about.jpg",
     "email": "bagouri.ahmed@gmail.com",
-    "whatsapp": "https://wa.me/201080576854",
+    "whatsapp": "https://wa.me/201001106153",
     "linkedin": "https://www.linkedin.com/in/ahmedbagoury",
     "behance": "https://www.behance.net/moustaphaz",
     "instagram": "https://www.instagram.com/bengazzis",
@@ -234,7 +234,7 @@ SITE = {
         "cols": [
             {"h": "Work", "links": [{"t": "Selected work", "h": "/#work"}, {"t": "Case studies", "h": "/#work"}, {"t": "Campaigns", "h": "/#work"}]},
             {"h": "Services", "links": [{"t": "Brand strategy", "h": "/brand-strategy/"}, {"t": "Digital products", "h": "/digital-products/"}, {"t": "Web &amp; e-commerce", "h": "/web-development/"}, {"t": "Market research", "h": "/business-research/"}]},
-            {"h": "Contact", "links": [{"t": "Project inquiry", "h": "/inquiry/"}, {"t": "WhatsApp", "h": "https://wa.me/201080576854"}, {"t": "LinkedIn", "h": "https://www.linkedin.com/in/ahmedbagoury"}, {"t": "Behance", "h": "https://www.behance.net/moustaphaz"}]},
+            {"h": "Contact", "links": [{"t": "Project inquiry", "h": "/inquiry/"}, {"t": "WhatsApp", "h": "https://wa.me/201001106153"}, {"t": "LinkedIn", "h": "https://www.linkedin.com/in/ahmedbagoury"}, {"t": "Behance", "h": "https://www.behance.net/moustaphaz"}]},
         ],
         "rights": "© 2026 Ahmed Bagoury (Ben Ghazi). All rights reserved.",
         "top": "Back to top",

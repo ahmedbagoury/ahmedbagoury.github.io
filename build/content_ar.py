@@ -14,7 +14,7 @@ SITE = {
     "portrait": "/media/portrait-hero.jpg",
     "portrait_about": "/media/portrait-about.jpg",
     "email": "bagouri.ahmed@gmail.com",
-    "whatsapp": "https://wa.me/201080576854",
+    "whatsapp": "https://wa.me/201001106153",
     "linkedin": "https://www.linkedin.com/in/ahmedbagoury",
     "behance": "https://www.behance.net/moustaphaz",
     "instagram": "https://www.instagram.com/bengazzis",
@@ -233,7 +233,7 @@ SITE = {
         "cols": [
             {"h": "الأعمال", "links": [{"t": "أعمال مختارة", "h": "/ar.html#work"}, {"t": "دراسات الحالة", "h": "/ar.html#work"}, {"t": "الحملات", "h": "/ar.html#work"}]},
             {"h": "الخدمات", "links": [{"t": "استراتيجية العلامة", "h": "/brand-strategy/ar/"}, {"t": "المنتجات الرقمية", "h": "/digital-products/ar/"}, {"t": "المواقع والتجارة", "h": "/web-development/ar/"}, {"t": "بحث السوق", "h": "/business-research/ar/"}]},
-            {"h": "تواصل", "links": [{"t": "طلب مشروع", "h": "/inquiry/ar/"}, {"t": "واتساب", "h": "https://wa.me/201080576854"}, {"t": "LinkedIn", "h": "https://www.linkedin.com/in/ahmedbagoury"}, {"t": "Behance", "h": "https://www.behance.net/moustaphaz"}]},
+            {"h": "تواصل", "links": [{"t": "طلب مشروع", "h": "/inquiry/ar/"}, {"t": "واتساب", "h": "https://wa.me/201001106153"}, {"t": "LinkedIn", "h": "https://www.linkedin.com/in/ahmedbagoury"}, {"t": "Behance", "h": "https://www.behance.net/moustaphaz"}]},
         ],
         "rights": "© 2026 أحمد باجوري (Ben Ghazi). جميع الحقوق محفوظة.",
         "top": "للأعلى",
