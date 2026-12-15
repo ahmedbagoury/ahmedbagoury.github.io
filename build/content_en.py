@@ -40,7 +40,7 @@ SITE = {
         "cap": "Strategy &amp; research <span aria-hidden=\"true\">·</span> Brand identity <span aria-hidden=\"true\">·</span> Digital products <span aria-hidden=\"true\">·</span> Websites &amp; e-commerce",
         "cta1": "Let's Discuss Your Project",
         "cta2": "Explore Selected Work",
-        "meta": ["15+ years across brand, product and business", "Cairo, working across Egypt and the Gulf", "Arabic and English"],
+        "meta": ["15+ years across brand, product and business", "Cairo, working across Egypt and the Gulf"],
         "plate_name": "Ahmed Bagoury (Ben Ghazi)",
         "plate_role": "Independent consultant",
         "portrait_alt": "Ahmed Bagoury (Ben Ghazi)",
@@ -249,7 +249,7 @@ SITE = {
         "almanam": {"title": "Al Manam", "desc": "Kuwaiti dream-interpretation app on iOS and Android: send a written or voice dream and get an interpretation, with a private option.", "cta": "app"},
         "lokal": {"title": "Lokal", "desc": "Food ordering website: menu, cart and checkout flow.", "cta": "case"},
         "lemagasin": {"title": "LE MAGASIN", "desc": "Watches online shop: catalogue, product pages, checkout.", "cta": "gallery"},
-        "dukkanify": {"title": "Dukkanify", "desc": "E-commerce web UI template for building storefronts.", "cta": "case"},
+        "dokkanify": {"title": "Dokkanify", "desc": "A ready online store and a seller dashboard on one link: brand, storefront and control panel.", "cta": "case"},
         "qasr": {"title": "Qasr Al Awani", "desc": "Shopping app for Qasr Al Awani, the Riyadh kitchenware chain: cookware, serving ware, kitchen accessories and appliances.", "cta": "app"},
         "portarage": {"title": "Portarage", "desc": "Roadside assistance app for Kuwait: towing, tyre and battery service and fuel delivery, with the nearest provider dispatched and tracked.", "cta": "app"},
     },
@@ -522,52 +522,80 @@ SITE = {
                                     'w': 1200,
                                     'h': 4645,
                                     'alt': 'Lokal: offers and campaign screens'}]}]},
-        "dukkanify":     {'title': 'Dukkanify: e-commerce web UI template · Ahmed Bagoury (Ben Ghazi)',
-         'desc': 'Dukkanify is an e-commerce web UI template: the storefront screens a shop needs, built as a '
-                 'system to re-skin.',
-         'kicker': 'E-commerce',
-         'h1': 'Dukkanify: a storefront you re-skin, not redraw.',
-         'lead': 'Dukkanify is an e-commerce web UI template. The screens a shop needs were built once on a shared '
-                 'grid, one type scale and one palette, so a new store starts from a system instead of a blank page.',
-         'meta': [{'k': 'Client', 'v': 'Dukkanify'},
-                  {'k': 'Category', 'v': 'E-commerce · web UI template'},
-                  {'k': 'My role', 'v': 'UX/UI design'},
-                  {'k': 'Proof', 'v': 'Project screens'}],
+        "dokkanify":     {'title': 'Dokkanify: an online store and a seller dashboard · Ahmed Bagoury (Ben Ghazi)',
+         'desc': 'Dokkanify is my own product: a ready online store and a seller dashboard on one link, with no '
+                 'domain or hosting to buy.',
+         'kicker': 'Own product',
+         'h1': 'Dokkanify: a store a seller can run from day one.',
+         'lead': 'Dokkanify is my own product: a ready online store and a seller dashboard on one link, for '
+                 'specialist brands in Egypt and the Gulf. I set the brand and the product, and it runs today at '
+                 'dokkanify.com.',
+         'meta': [{'k': 'Client', 'v': 'Dokkanify'},
+                  {'k': 'Category', 'v': 'Own product · brand, store &amp; dashboard'},
+                  {'k': 'My role', 'v': 'Founder · brand and product direction'},
+                  {'k': 'Live', 'v': 'dokkanify.com'}],
          'sections': [{'id': 'overview',
                        'h': 'Overview',
-                       'body': ['A template only earns the name if every page obeys the same rules. Dukkanify runs on '
-                                'a 12-column grid, one type family with a fixed scale, and a four-colour palette, so a '
-                                'shop can change its brand without redrawing the screens.']},
-                      {'id': 'role',
-                       'h': 'My role',
-                       'body': ['UX/UI design of the template: the grid, the type scale and the colour system first, '
-                                'then the storefront screens built on them. Designed in Figma.']},
-                      {'id': 'delivered',
-                       'h': 'What I delivered',
-                       'list': ['The grid, type scale and colour system every screen follows.',
-                                'Homepage, category and product screens, including the offer and product-card blocks.',
-                                'Cart, checkout, order history and address screens.',
-                                'A stock-management dashboard for the shop side.']},
+                       'body': ['Most small sellers in Egypt run a brand on Instagram and take orders in the DMs. '
+                                'There is no catalogue, no order record, and no way to look back at a week and see '
+                                'what sold.',
+                                'Dokkanify gives them the two pieces that fixes: a finished storefront on a link, and '
+                                'a dashboard holding the orders behind it. No domain to buy and no hosting to set '
+                                'up — the store runs on a dokkanify.com link, and a seller who already owns a domain '
+                                'can move it there.']},
+                      {'id': 'brand',
+                       'h': 'The brand',
+                       'body': ['The identity runs in Arabic and Latin lockups plus an app icon: a shopping bag '
+                                'holding a cursor, in the blue-to-violet gradient the product uses throughout.',
+                                'Navy is the base (#050B1D and #0A1633), with blue (#2563EB, #3B82F6), violet '
+                                '(#8B5CF6) and cyan (#06B6D4) as accents on a near-white paper (#F8FAFC).',
+                                'Arabic is set in IBM Plex Sans Arabic, headlines in Montserrat, body copy in '
+                                'Poppins.'],
+                       'gallery': [{'src': '/media/case-dokkanify-brand.webp',
+                                    'w': 1600,
+                                    'h': 820,
+                                    'alt': 'Dokkanify identity: the Arabic and Latin lockups, the app icon, the palette and the typefaces'}]},
+                      {'id': 'storefront',
+                       'h': 'The storefront',
+                       'body': ['Five demo stores ship with the platform — fashion, electronics, sweets, auto parts '
+                                'and cosmetics — each art-directed for its category, so a seller can open the store '
+                                'closest to their own before buying.',
+                                'Customers order as guests and get a reference number they can track and cancel with '
+                                'before shipping. Shipping is priced per governorate across all 27, and the shipment '
+                                'is handed to the courier by hand with the tracking number recorded on the order.',
+                                'Payment is Egyptian: cash on delivery, e-wallets with a proof the seller approves, '
+                                'and bank transfer. Coupons work by percentage or fixed amount with a minimum, an '
+                                'expiry and a usage cap, calculated server-side. Reviews stay hidden until the seller '
+                                'approves them. Returns, invoices, waybills and CSV import and export are all in.',
+                                'Everything is Arabic and English with RTL support, and the seller&#8217;s logo, '
+                                'colours and short description carry across the whole store, down to the floating '
+                                'WhatsApp button that uses the seller&#8217;s own number.']},
+                      {'id': 'dashboard',
+                       'h': 'The seller dashboard',
+                       'body': ['Every number on the dashboard comes from the same orders list — sales, order count, '
+                                'average order value and low stock — so two screens never disagree.',
+                                'An order opens with its reference, its status, the payment proof and a WhatsApp link '
+                                'to the customer. Payment proofs and reviews wait for the seller to approve them.',
+                                'Products, stock, prices, coupons, categories, shipping rates, payment methods and '
+                                'notifications are set in one place, next to the store link, its QR code and a '
+                                'WhatsApp share.']},
                       {'id': 'proof',
                        'h': 'See the work',
-                       'body': ['The screens below are from the project itself. No public performance data exists '
-                                'for this project, so none is claimed.'],
-                       'gallery': [                                   {'src': '/media/work-dukkanify-1.webp',
+                       'body': ['The screens below are the live product: the landing page, the store and the seller '
+                                'dashboard.'],
+                       'link': {'h': 'https://dokkanify.com', 't': 'Open dokkanify.com'},
+                       'gallery': [{'src': '/media/case-dokkanify-1.webp',
                                     'w': 1200,
-                                    'h': 1125,
-                                    'alt': 'Dukkanify cover: the storefront template shown on laptop and phone'},
-                                   {'src': '/media/work-dukkanify-2.webp',
+                                    'h': 750,
+                                    'alt': 'Dokkanify: the landing page'},
+                                   {'src': '/media/case-dokkanify-2.webp',
                                     'w': 1200,
-                                    'h': 1623,
-                                    'alt': 'Dukkanify: the 12-column grid, Roboto type scale and colour palette'},
-                                   {'src': '/media/work-dukkanify-3.webp',
+                                    'h': 716,
+                                    'alt': 'Dokkanify: the storefront, a fashion demo store'},
+                                   {'src': '/media/case-dokkanify-3.webp',
                                     'w': 1200,
-                                    'h': 2579,
-                                    'alt': 'Dukkanify: homepage, category blocks and product cards'},
-                                   {'src': '/media/work-dukkanify-4.webp',
-                                    'w': 1200,
-                                    'h': 5628,
-                                    'alt': 'Dukkanify: product, cart, checkout, orders and stock management screens'}]}]},
+                                    'h': 716,
+                                    'alt': 'Dokkanify: the seller dashboard overview'}]}]},
         "tgi-fridays":         {'title': 'TGI Fridays: testimonial film · Ahmed Bagoury (Ben Ghazi)',
          'desc': 'A testimonial film for TGI Fridays: customers filmed inside the branch, cut with live sentiment '
                  'scoring.',

@@ -24,6 +24,10 @@ BRANDS = [
     # MO4Network publishes one white lockup (mo4-header.png on their own site, no vector).
     # img_light is the same artwork in solid black for the light theme.
     {"name": "MO4NETWORK", "img": "/media/logo-mo4.png", "img_light": "/media/logo-mo4-ink.png", "h": 40},
+    # Dokkanify publishes both lockups; the Latin one keeps the strip readable
+    # beside the other Latin logos, with the ink version for the light theme.
+    {"name": "Dokkanify", "img": "/media/logo-dokkanify-en.png",
+     "img_light": "/media/logo-dokkanify-en-ink.png", "h": 34},
 ]
 
 # Branding boards: click opens the full board in the overlay.
@@ -49,9 +53,8 @@ PROJECTS = [
      "href": "https://apps.apple.com/eg/app/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%85-%D9%84%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%A3%D8%AD%D9%84%D8%A7%D9%85/id1530219895", "case": None},
     {"key": "lokal", "cat": "uxui", "img": "/media/work-lokal.jpg",
      "href": "https://www.behance.net/gallery/215221617/LokalFood-ordering-website", "case": "lokal"},
-    {"key": "dukkanify", "cat": "uxui", "img": "/media/work-dukkanify.jpg",
-     "href": "https://www.behance.net/gallery/215126067/Dukkanify-E-Commerce-Web-UI-Template",
-     "case": "dukkanify"},
+    {"key": "dokkanify", "cat": "uxui", "img": "/media/work-dokkanify.jpg",
+     "href": "https://dokkanify.com", "case": "dokkanify"},
     {"key": "qasr", "cat": "apps", "img": "/media/work-qasr.jpg", "app": True,
      "href": "https://apps.apple.com/eg/app/qasralawani-%D9%82%D8%B5%D8%B1-%D8%A7%D9%84%D8%A3%D9%88%D8%A7%D9%86%D9%8A/id1378214334", "case": None},
     {"key": "portarage", "cat": "apps", "img": "/media/work-portarage.jpg", "app": True,

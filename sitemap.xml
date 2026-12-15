@@ -127,6 +127,20 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://ahmedbagoury.github.io/work/dokkanify/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedbagoury.github.io/work/dokkanify/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedbagoury.github.io/work/dokkanify/ar/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://ahmedbagoury.github.io/work/dokkanify/ar/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedbagoury.github.io/work/dokkanify/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedbagoury.github.io/work/dokkanify/ar/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://ahmedbagoury.github.io/inquiry/</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ahmedbagoury.github.io/inquiry/"/>

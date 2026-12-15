@@ -199,7 +199,6 @@ def home(C):
   </div>
 </section>
 
-{grometrix_section(C)}
 
 <section class="sec" id="how">
   <div class="shell">
