@@ -27,7 +27,7 @@ BRANDS = [
     # Dokkanify publishes both lockups; the Latin one keeps the strip readable
     # beside the other Latin logos, with the ink version for the light theme.
     {"name": "Dokkanify", "img": "/media/logo-dokkanify-en.png",
-     "img_light": "/media/logo-dokkanify-en-ink.png", "h": 34},
+     "img_light": "/media/logo-dokkanify-en-ink.png", "h": 48},
 ]
 
 # Branding boards: click opens the full board in the overlay.
